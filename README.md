@@ -5,7 +5,7 @@ program that writes one line to `/output/entry.txt`.
 
 ## The line
 
-> Mom, my crypto's down 90% because I shopped for it like you shop a clearance rack — didn't want it, didn't need it, but it was 70% off, so I bought six.
+> Mom, my crypto's down 90% because I shopped for it like you shop a clearance rack — didn't want it, didn't need it, but it was 70% off, so I bought six of them.
 
 A kid explains a 90% portfolio loss to mom in her own language: clearance-rack logic — didn't want it, didn't need it, but it was 70% off. Warm, spoken, and a fresh angle instead of a recycled crypto joke.
 
@@ -13,7 +13,7 @@ A kid explains a 90% portfolio loss to mom in her own language: clearance-rack l
 
 ```sh
 mkdir -p out
-MAKEFUN_OUTPUT_DIR=out node main.ts   # writes out/entry.txt (152 characters)
+MAKEFUN_OUTPUT_DIR=out node main.ts   # writes out/entry.txt (160 characters)
 ```
 
 Without `MAKEFUN_OUTPUT_DIR` it writes to `/output/entry.txt`, as the sandbox

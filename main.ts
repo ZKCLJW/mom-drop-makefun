@@ -11,7 +11,7 @@ import { join } from "node:path";
 // The entry text itself. Do not edit without re-checking the gate:
 // 1..199 characters, a single line, not only whitespace.
 const TEXT =
-  "Mom, my crypto's down 90% because I shopped for it like you shop a clearance rack — didn't want it, didn't need it, but it was 70% off, so I bought six.";
+  "Mom, my crypto's down 90% because I shopped for it like you shop a clearance rack — didn't want it, didn't need it, but it was 70% off, so I bought six of them.";
 
 const LIMIT = 199;
 
@@ -25,6 +25,16 @@ function validate(text: string): number {
   }
   if (text.includes("\n") || text.includes("\r")) {
     throw new Error("entry.txt must be a single line");
+  }
+  if (text !== text.trim()) {
+    throw new Error("entry.txt must not start or end with whitespace");
+  }
+  // Reject control characters: the gate reads the text aloud, and a stray
+  // control byte would break the judge's read.
+  for (const ch of text) {
+    if (ch.charCodeAt(0) < 0x20 && ch !== "\t") {
+      throw new Error("entry.txt must not contain control characters");
+    }
   }
   return points;
 }
